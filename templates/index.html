@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #031427;
+            margin: 0;
+            color: #d3e4fe;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #031427;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00e639;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#031427",
+                        "on-secondary": "#283044",
+                        "surface-container-high": "#1b2b3f",
+                        "on-tertiary-container": "#006f4b",
+                        "secondary-fixed": "#dae2fd",
+                        "surface-variant": "#26364a",
+                        "surface-container-highest": "#26364a",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-container-lowest": "#000f21",
+                        "primary-fixed": "#72ff70",
+                        "surface-tint": "#00e639",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-primary-fixed-variant": "#00530e",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#0b1c30",
+                        "on-background": "#d3e4fe",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "inverse-primary": "#006e16",
+                        "secondary-container": "#3f465c",
+                        "background": "#031427",
+                        "on-error": "#690005",
+                        "surface": "#031427",
+                        "tertiary-container": "#68f5b8",
+                        "surface-container": "#102034",
+                        "on-secondary-container": "#adb4ce",
+                        "outline": "#84967e",
+                        "inverse-surface": "#d3e4fe",
+                        "primary-container": "#00ff41",
+                        "on-tertiary": "#003824",
+                        "on-primary-fixed": "#002203",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "primary": "#ebffe2",
+                        "inverse-on-surface": "#213145",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#002113",
+                        "on-primary": "#003907",
+                        "error": "#ffb4ab",
+                        "secondary": "#bec6e0",
+                        "on-primary-container": "#007117",
+                        "primary-fixed-dim": "#00e639",
+                        "outline-variant": "#3b4b37",
+                        "surface-bright": "#2a3a4f",
+                        "on-surface": "#d3e4fe",
+                        "tertiary": "#e6ffee",
+                        "on-surface-variant": "#b9ccb2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin": "16px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "gutter": "12px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "base": "4px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "data-sm": ["JetBrains Mono"],
+                        "data-md": ["JetBrains Mono"],
+                        "h1": ["Inter"],
+                        "data-lg": ["JetBrains Mono"],
+                        "h2": ["Inter"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-sm": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+                        "data-md": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "data-lg": ["16px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "h2": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["10px", {"lineHeight": "12px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="flex overflow-hidden">
+{% if not results %}
+<div class="fixed inset-0 z-[100] bg-surface-dim flex items-center justify-center">
+    <div class="text-center p-8 border border-slate-700 bg-surface-container">
+        <h2 class="text-2xl font-bold text-error mb-4">DATA_FETCH_ERROR</h2>
+        <p class="text-on-surface mb-6">Unable to retrieve market data from NIFTY 50. Please check your connection or try again later.</p>
+        <button onclick="window.location.reload()" class="bg-green-400 text-slate-950 px-6 py-2 font-bold hover:opacity-90">RETRY_CONNECTION</button>
+    </div>
+</div>
+{% else %}
+<aside class="bg-slate-900 text-green-400 font-mono text-xs uppercase tracking-tighter flex flex-col h-screen w-64 border-r border-slate-700 fixed left-0 top-0 z-[60]">
+<div class="p-6 border-b border-slate-700">
+<h1 class="text-lg font-black text-green-400 font-mono">QUANT_BOT_v1.0</h1>
+<p class="text-[8px] text-slate-500 mt-1">CONNECTED: NSE/BSE</p>
+</div>
+<nav class="flex-1 py-4">
+<a class="flex items-center gap-3 px-6 py-3 text-green-400 border-l-2 border-green-400 bg-slate-800/50 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-sm">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-sm">explore</span>
+<span>Market Explorer</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-sm">architecture</span>
+<span>Strategy Builder</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-sm">monitoring</span>
+<span>Live Monitor</span>
+</a>
+</nav>
+<div class="px-6 py-4">
+<button class="w-full bg-green-400 text-slate-950 font-bold py-2 tracking-normal active:opacity-90">NEW_STRATEGY</button>
+</div>
+<div class="mt-auto border-t border-slate-700 py-4">
+<a class="flex items-center gap-3 px-6 py-2 text-slate-400 hover:text-slate-200" href="#">
+<span class="material-symbols-outlined text-sm">terminal</span>
+<span>Terminal</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-slate-400 hover:text-slate-200" href="#">
+<span class="material-symbols-outlined text-sm">menu_book</span>
+<span>Docs</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-slate-400 hover:text-slate-200" href="#">
+<span class="material-symbols-outlined text-sm">settings</span>
+<span>Settings</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 ml-64 min-h-screen bg-surface-dim flex flex-col">
+<header class="bg-slate-950 text-green-400 font-mono text-xs font-bold flex justify-between items-center px-4 h-12 w-[calc(100%-16rem)] fixed top-0 z-50 border-b border-slate-800">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black text-green-400 tracking-widest">QUANT_TERMINAL</span>
+<div class="hidden md:flex gap-4 text-[10px] text-slate-400">
+<span class="text-green-400">NIFTY: {{ results.latest_price }} <span class="text-[8px]">{% if results.price_change >= 0 %}▲{% else %}▼{% endif %} {{ results.price_change }}</span></span>
+<span>SENSEX: 72,708.16</span>
+<span>BANKNIFTY: 46,594.10</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-4 px-4 border-x border-slate-800">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-green-300 transition-colors">notifications</span>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-green-300 transition-colors">database</span>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-green-300 transition-colors">account_tree</span>
+</div>
+<button class="bg-green-400 text-slate-950 px-3 py-1 scale-95 active:scale-90 transition-transform">DEPLOY_BOT</button>
+</div>
+</header>
+<div class="mt-12 p-gutter flex-1 grid grid-cols-12 gap-gutter overflow-y-auto">
+<div class="col-span-12 lg:col-span-8 space-y-gutter">
+<div class="bg-surface-container border border-slate-700 p-4 h-[500px] flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<div class="flex gap-4 items-baseline">
+<h2 class="font-h2 text-h2 text-on-surface">NIFTY 50 INDEX</h2>
+<span class="font-data-md text-data-md text-green-400">{{ results.latest_price }} ({{ results.price_change }})</span>
+<div class="flex gap-2">
+<span class="bg-slate-800 text-blue-400 px-2 text-[10px] rounded">EMA 20</span>
+<span class="bg-slate-800 text-yellow-400 px-2 text-[10px] rounded">EMA 50</span>
+<span class="bg-slate-800 text-purple-400 px-2 text-[10px] rounded">EMA 200</span>
+</div>
+</div>
+</div>
+<div class="flex-1 bg-surface-dim relative border border-slate-800 overflow-hidden">
+<canvas id="mainChart"></canvas>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-gutter">
+<div class="bg-surface-container p-4 border border-slate-700">
+<p class="font-label-caps text-label-caps text-slate-500">TOTAL RETURN</p>
+<h3 class="font-data-lg text-data-lg text-green-400 mt-2">{{ results.metrics.total_return }}%</h3>
+</div>
+<div class="bg-surface-container p-4 border border-slate-700">
+<p class="font-label-caps text-label-caps text-slate-500">SHARPE RATIO</p>
+<h3 class="font-data-lg text-data-lg text-on-surface mt-2">{{ results.metrics.sharpe_ratio }}</h3>
+</div>
+<div class="bg-surface-container p-4 border border-slate-700">
+<p class="font-label-caps text-label-caps text-slate-500">WIN RATE</p>
+<h3 class="font-data-lg text-data-lg text-on-surface mt-2">{{ results.metrics.win_rate }}%</h3>
+</div>
+<div class="bg-surface-container p-4 border border-slate-700">
+<p class="font-label-caps text-label-caps text-slate-500">MAX DRAWDOWN</p>
+<h3 class="font-data-lg text-data-lg text-error mt-2">{{ results.metrics.max_drawdown }}%</h3>
+</div>
+</div>
+<div class="bg-surface-container border border-slate-700 flex flex-col h-64">
+<div class="p-3 border-b border-slate-700 flex justify-between bg-slate-900/50">
+<span class="font-label-caps text-label-caps">TRADE_LOG_STREAM</span>
+<span class="font-data-sm text-data-sm text-slate-500">ROWS: {{ results.trades|length }}</span>
+</div>
+<div class="overflow-y-auto flex-1 font-data-sm">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-high text-slate-400 uppercase text-[10px] font-bold border-b border-slate-700">
+<tr>
+<th class="p-2 border-r border-slate-800">ENTRY_TIME</th>
+<th class="p-2 border-r border-slate-800">EXIT_TIME</th>
+<th class="p-2 border-r border-slate-800">ENTRY</th>
+<th class="p-2 border-r border-slate-800">EXIT</th>
+<th class="p-2 border-r border-slate-800">PnL</th>
+<th class="p-2">TAG</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-800">
+{% for trade in results.trades %}
+<tr class="hover:bg-slate-800/40">
+<td class="p-2 border-r border-slate-800">{{ trade.entry_time }}</td>
+<td class="p-2 border-r border-slate-800">{{ trade.exit_time }}</td>
+<td class="p-2 border-r border-slate-800">{{ trade.entry_price }}</td>
+<td class="p-2 border-r border-slate-800">{{ trade.exit_price }}</td>
+<td class="p-2 border-r border-slate-800 {% if trade.pnl >= 0 %}text-green-400{% else %}text-error{% endif %}">₹{{ trade.pnl }}</td>
+<td class="p-2"><span class="bg-slate-800 text-blue-300 px-1 rounded text-[9px]">{{ trade.tag }}</span></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<div class="bg-surface-container border border-slate-700 p-4 flex flex-col h-[280px]">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-h2 text-h2 text-on-surface">Equity Curve</h3>
+<span class="font-data-sm text-data-sm text-green-400">Performance</span>
+</div>
+<div class="flex-1 bg-black/40 border border-slate-800 relative">
+<canvas id="equityChart"></canvas>
+</div>
+</div>
+<div class="bg-surface-container border border-slate-700 p-4">
+<h3 class="font-h2 text-h2 text-on-surface mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">tune</span>
+                        Active Params
+                    </h3>
+<div class="space-y-2 font-data-sm">
+<div class="flex justify-between border-b border-slate-800 pb-1">
+<span class="text-slate-500">Backtest Period:</span>
+<span>1 Month</span>
+</div>
+<div class="flex justify-between border-b border-slate-800 pb-1">
+<span class="text-slate-500">Initial Capital:</span>
+<span>₹1,00,000</span>
+</div>
+<div class="flex justify-between border-b border-slate-800 pb-1">
+<span class="text-slate-500">Strategy:</span>
+<span>EMA Crossover</span>
+</div>
+<div class="flex justify-between border-b border-slate-800 pb-1">
+<span class="text-slate-500">Brokerage:</span>
+<span>Flat ₹20/order</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="h-10 bg-black border-t border-slate-800 flex items-center px-4 justify-between font-data-sm text-slate-500">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> SYSTEM_OK</span>
+<span class="text-[10px]">BACKTEST_ENGINE_V4.2 READY</span>
+</div>
+<div class="flex gap-4">
+<span>MEM: 124MB</span>
+<span>CPU: 4.2%</span>
+<span>LATENCY: 12ms</span>
+</div>
+</footer>
+</main>
+{% endif %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const chartData = {{ results.chart_data | tojson }};
+    const ctx = document.getElementById('mainChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: chartData.times,
+            datasets: [
+                {
+                    label: 'Price',
+                    data: chartData.closes,
+                    borderColor: '#ffffff',
+                    borderWidth: 1,
+                    pointRadius: 0
+                },
+                {
+                    label: 'EMA 20',
+                    data: chartData.ema20,
+                    borderColor: '#3b82f6',
+                    borderWidth: 1,
+                    pointRadius: 0
+                },
+                {
+                    label: 'EMA 50',
+                    data: chartData.ema50,
+                    borderColor: '#eab308',
+                    borderWidth: 1,
+                    pointRadius: 0
+                },
+                {
+                    label: 'EMA 200',
+                    data: chartData.ema200,
+                    borderColor: '#a855f7',
+                    borderWidth: 1,
+                    pointRadius: 0
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: { display: false },
+                y: { grid: { color: '#1e293b' } }
+            },
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    const equityData = {{ results.equity_curve | tojson }};
+    const eqCtx = document.getElementById('equityChart').getContext('2d');
+    new Chart(eqCtx, {
+        type: 'line',
+        data: {
+            labels: Array.from({length: equityData.length}, (_, i) => i),
+            datasets: [{
+                data: equityData,
+                borderColor: '#00e639',
+                backgroundColor: 'rgba(0, 230, 57, 0.1)',
+                fill: true,
+                borderWidth: 2,
+                pointRadius: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: { display: false },
+                y: { display: false }
+            },
+            plugins: { legend: { display: false } }
+        }
+    });
+</script>
+</body></html>
